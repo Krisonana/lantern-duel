@@ -167,44 +167,55 @@
   .finalstats b{display:block; font-size:30px; color:var(--gold2);}
   kbd{background:#101a2e; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px;
       padding:0 6px; font-family:inherit; font-size:12px; color:var(--gold2);}
+
+  /* ---------- accessibility (no change to the default look) ---------- */
+  button:focus-visible, #hand .card:focus-visible, .slot.targetable:focus-visible{
+        outline:3px solid var(--gold2); outline-offset:3px;}
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+        animation-duration:.01ms !important; animation-iteration-count:1 !important;
+        transition-duration:.01ms !important;}
+    .slot.targetable{animation:none;}
+    #hand .card:hover, .slot.targetable:hover{transform:none;}
+  }
 </style>
 </head>
 <body>
-<canvas id="stars"></canvas>
+<canvas id="stars" aria-hidden="true"></canvas>
 <div id="app">
   <div id="topbar">
     <div id="logo">🏮 LANTERN DUEL<small>CARDS OF THE EMBER COURT</small></div>
     <div class="spacer"></div>
     <div class="pill">ROUND <b id="roundnum">1</b></div>
     <div class="pill">SCORE <b id="scorenum">0</b></div>
-    <button class="iconbtn" id="soundbtn" title="Toggle sound (M)">🔊 Sound</button>
-    <button class="iconbtn" id="helpbtn" title="How to play (H)">? Help</button>
-    <button class="iconbtn" id="restartbtn" title="Restart (R)">↻ Restart</button>
+    <button class="iconbtn" id="soundbtn" title="Toggle sound (M)" aria-label="Toggle sound" aria-pressed="false">🔊 Sound</button>
+    <button class="iconbtn" id="helpbtn" title="How to play (H)" aria-label="How to play">? Help</button>
+    <button class="iconbtn" id="restartbtn" title="Restart (R)" aria-label="Restart the duel">↻ Restart</button>
   </div>
 
   <div class="hero">
-    <div class="avatar foe">🌙</div>
+    <div class="avatar foe" aria-hidden="true">🌙</div>
     <div class="hname">The Gloam Keeper<small>KEEPER OF THE UNLIT HALL</small></div>
-    <div class="lifebar"><div class="lifefill foe" id="foelifefill" style="width:100%"></div></div>
+    <div class="lifebar" id="foelifebar" role="progressbar" aria-label="Gloam Keeper health" aria-valuemin="0" aria-valuemax="24" aria-valuenow="24"><div class="lifefill foe" id="foelifefill" style="width:100%"></div></div>
     <div class="lifenum">♥ <span id="foelife">24</span></div>
     <div class="spacer"></div>
     <div class="deckcount" id="foedeck">Deck 15 · Hand 5</div>
   </div>
-  <div id="foehand"></div>
+  <div id="foehand" aria-hidden="true"></div>
 
   <div id="board">
     <div class="lane" id="foelane"></div>
     <div id="midline"><div class="rule"></div><div id="versus">⚔ &nbsp;THREE LANES · ONE LANTERN&nbsp; ⚔</div><div class="rule"></div></div>
-    <div id="log">Light your lantern. The Gloam Keeper is watching.</div>
+    <div id="log" role="status" aria-live="polite">Light your lantern. The Gloam Keeper is watching.</div>
     <div class="lane" id="mylane"></div>
   </div>
 
   <div class="hero">
-    <div class="avatar">🏮</div>
+    <div class="avatar" aria-hidden="true">🏮</div>
     <div class="hname">You — Lantern Keeper<small>CHAMPION OF THE EMBER COURT</small></div>
-    <div class="lifebar"><div class="lifefill" id="mylifefill" style="width:100%"></div></div>
+    <div class="lifebar" id="mylifebar" role="progressbar" aria-label="Your health" aria-valuemin="0" aria-valuemax="24" aria-valuenow="24"><div class="lifefill" id="mylifefill" style="width:100%"></div></div>
     <div class="lifenum">♥ <span id="mylife">24</span></div>
-    <div class="energy" id="energy"></div>
+    <div class="energy" id="energy" role="img" aria-label="Lantern-light energy"></div>
     <div class="spacer"></div>
     <div class="deckcount" id="mydeck">Deck 15</div>
   </div>
@@ -212,31 +223,31 @@
   <div id="handrow">
     <div id="hand"></div>
     <div id="sidebtns">
-      <button id="endturn">END TURN ⏎</button>
+      <button id="endturn" aria-label="End turn">END TURN ⏎</button>
       <div id="hint">Click a card, then a glowing lane.<br>
       Keys <kbd>1</kbd>–<kbd>5</kbd> pick · <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> lane · <kbd>Enter</kbd> end turn</div>
     </div>
   </div>
 </div>
 
-<div class="overlay" id="title">
+<div class="overlay" id="title" role="dialog" aria-modal="true" aria-labelledby="titlename">
   <div class="panel">
-    <h1>🏮 LANTERN DUEL</h1>
+    <h1 id="titlename">🏮 LANTERN DUEL</h1>
     <h2>CARDS OF THE EMBER COURT</h2>
     <p>The Gloam Keeper has stolen the court's last lantern. Win it back in a
        three-lane card duel: summon spirits, outwit the dark, and burn his hall bright.</p>
-    <div class="fan" id="fan"></div>
+    <div class="fan" id="fan" aria-hidden="true"></div>
     <div class="rules">
       <div class="rulebox"><b>🃏 SUMMON</b>Spend lantern-light (◆) to play cards into your three lanes. Each card shows cost, attack ⚔ and health ♥.</div>
       <div class="rulebox"><b>⚔ ATTACK</b>End your turn and your spirits strike the lane opposite — or the Keeper himself if it stands empty.</div>
       <div class="rulebox"><b>🔥 ELEMENTS</b>Ember burns Thorn, Thorn drinks Tide, Tide douses Ember, Star outshines all: +1 damage on a winning match-up.</div>
     </div>
-    <button class="bigbtn" id="startbtn">▶ &nbsp;START THE DUEL</button>
+    <button class="bigbtn" id="startbtn" aria-label="Start the duel">▶ &nbsp;START THE DUEL</button>
     <p style="margin-top:12px; font-size:13px; color:var(--dim)">Mouse or keyboard · <kbd>1</kbd>–<kbd>5</kbd> pick a card · <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> choose a lane · <kbd>Enter</kbd> end turn</p>
   </div>
 </div>
 
-<div class="overlay hidden" id="endscreen">
+<div class="overlay hidden" id="endscreen" role="dialog" aria-modal="true" aria-labelledby="endtitle">
   <div class="panel">
     <h1 id="endtitle">VICTORY</h1>
     <h2 id="endsub">THE LANTERN BURNS AGAIN</h2>
@@ -246,7 +257,7 @@
       <div><b id="finalrounds">0</b>ROUNDS</div>
       <div><b id="finallife">0</b>YOUR ♥ LEFT</div>
     </div>
-    <button class="bigbtn" id="againbtn">↻ &nbsp;DUEL AGAIN</button>
+    <button class="bigbtn" id="againbtn" aria-label="Duel again">↻ &nbsp;DUEL AGAIN</button>
   </div>
 </div>
 
@@ -328,9 +339,9 @@ const sfx = {
 };
 
 /* ---------- rendering ---------- */
-function cardHTML(c, cls, key){
+function cardHTML(c, cls, key, attrs){
   const hurt = c.hp < c.maxhp ? ' hurt' : '';
-  return `<div class="card ${cls}" data-id="${c.id}">
+  return `<div class="card ${cls}" data-id="${c.id}"${attrs || ''}>
     <div class="cost">${c.cost}</div>
     <div class="cname">${c.name}</div>
     <div class="art ${c.elem}">${c.art}</div>
@@ -347,6 +358,9 @@ function render(){
   $('foelife').textContent = Math.max(0,S.foe.life);
   $('mylifefill').style.width = Math.max(0,S.me.life/S.me.maxlife*100) + '%';
   $('foelifefill').style.width = Math.max(0,S.foe.life/S.foe.maxlife*100) + '%';
+  $('mylifebar').setAttribute('aria-valuenow', Math.max(0,S.me.life));
+  $('foelifebar').setAttribute('aria-valuenow', Math.max(0,S.foe.life));
+  $('energy').setAttribute('aria-label', `Lantern-light energy: ${S.me.energy} of ${S.me.maxEnergy}`);
   $('energy').innerHTML = '◆'.repeat(S.me.energy).split('').map(()=>'<span class="on">◆</span>').join('')
                         + '◆'.repeat(Math.max(0,S.me.maxEnergy-S.me.energy)).split('').map(()=>'<span class="off">◆</span>').join('')
                         + ` <span style="font-size:13px;color:var(--dim)">${S.me.energy}/${S.me.maxEnergy} light</span>`;
@@ -356,23 +370,37 @@ function render(){
 
   const lane = (board, mine) => board.map((c,i)=>{
     const target = mine && S.selected >= 0 && !c && !S.busy && !S.over;
-    return `<div class="slot ${target?'targetable':''}" data-lane="${i}" data-mine="${mine?1:0}">
+    const slotAttrs = target
+      ? ` role="button" tabindex="0" aria-label="Play the selected card in lane ${['Q','W','E'][i]}"` : '';
+    return `<div class="slot ${target?'targetable':''}" data-lane="${i}" data-mine="${mine?1:0}"${slotAttrs}>
       ${c ? cardHTML(c,'onboard') : `<div class="slotlabel">${mine?'YOUR LANE':'FOE LANE'}<br>${['Q','W','E'][i]}</div>`}
     </div>`;
   }).join('');
   $('foelane').innerHTML = lane(S.foe.board,false);
   $('mylane').innerHTML = lane(S.me.board,true);
 
-  $('hand').innerHTML = S.me.hand.map((c,i)=>
-    cardHTML(c, (i===S.selected?'selected ':'') + (c.cost>S.me.energy?'unaffordable':''), i+1)).join('')
+  $('hand').innerHTML = S.me.hand.map((c,i)=> cardHTML(c,
+    (i===S.selected?'selected ':'') + (c.cost>S.me.energy?'unaffordable':''), i+1,
+    ` role="button" tabindex="0" aria-pressed="${i===S.selected}"` +
+    (c.cost>S.me.energy ? ' aria-disabled="true"' : '') +
+    ` aria-label="${c.name}, ${c.elem}, cost ${c.cost} lantern-light, attack ${c.atk}, health ${c.hp}. ${c.text} Press ${i+1} to select."`
+  )).join('')
     || '<div style="color:var(--dim);font-style:italic;padding-bottom:80px">Your hand is empty — end the turn to draw.</div>';
 
   $('endturn').disabled = S.busy || S.over;
   document.querySelectorAll('#hand .card').forEach((el,i)=>{
     el.addEventListener('click', ()=>selectCard(i));
+    el.addEventListener('keydown', e=>{
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); e.stopPropagation(); selectCard(i); }
+    });
   });
   document.querySelectorAll('.slot.targetable').forEach(el=>{
     el.addEventListener('click', ()=>playSelected(parseInt(el.dataset.lane,10)));
+    el.addEventListener('keydown', e=>{
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault(); e.stopPropagation(); playSelected(parseInt(el.dataset.lane,10));
+      }
+    });
   });
 }
 
@@ -543,6 +571,7 @@ $('endturn').addEventListener('click', endTurn);
 $('soundbtn').addEventListener('click', ()=>{
   muted = !muted;
   $('soundbtn').textContent = muted ? '🔇 Muted' : '🔊 Sound';
+  $('soundbtn').setAttribute('aria-pressed', String(muted));
 });
 document.addEventListener('keydown', e=>{
   const k = e.key.toLowerCase();
