@@ -339,6 +339,60 @@
   .codexcell .card{transform:scale(.8); transform-origin:top center; flex:none;}
   #codexclose{margin-top:10px;}
 
+  /* ---------- v4: campaign, draft relics, achievements, motion ---------- */
+  .card.onboard .art svg{animation:idlefloat 2.6s ease-in-out infinite alternate;}
+  @keyframes idlefloat{from{transform:scale(1.22) translateY(1px);}to{transform:scale(1.22) translateY(-3px);}}
+  body.shake #app{animation:screenshake .38s;}
+  @keyframes screenshake{0%,100%{transform:none;}25%{transform:translate(-6px,3px);}55%{transform:translate(6px,-3px);}80%{transform:translate(-3px,-2px);}}
+  .trail{position:fixed;z-index:28;height:7px;border-radius:6px;pointer-events:none;transform-origin:0 50%;
+    background:linear-gradient(90deg,transparent,#ffd98a,#fff);box-shadow:0 0 20px rgba(255,190,80,.95);animation:trailfade .45s ease-out forwards;}
+  @keyframes trailfade{from{opacity:1;}to{opacity:0;}}
+  #relicbar{display:flex;gap:6px;align-items:center;}
+  .relicchip{font-size:12px;font-weight:bold;letter-spacing:.5px;color:#2a1a05;background:linear-gradient(180deg,#ffe9a8,#e8a81c);
+    border:1px solid #7a4d12;border-radius:999px;padding:4px 10px;box-shadow:0 0 14px rgba(255,190,80,.65);}
+  #achwall{display:flex;gap:7px;justify-content:center;margin-top:8px;flex-wrap:wrap;}
+  .ach{font-size:11px;letter-spacing:.5px;color:var(--dim);border:1px solid rgba(242,182,79,.3);
+    border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.04);}
+  .ach.got{color:#2a1a05;background:linear-gradient(180deg,#ffe9a8,#f2b64f);font-weight:bold;}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);z-index:40;opacity:0;
+    background:linear-gradient(180deg,#3a2a63,#1c1436);border:2px solid var(--gold);color:var(--gold2);
+    border-radius:14px;padding:12px 22px;font-size:16px;font-weight:bold;letter-spacing:1px;
+    box-shadow:0 16px 40px rgba(0,0,0,.7),0 0 26px rgba(255,190,80,.6);transition:all .35s;pointer-events:none;}
+  #toast.show{opacity:1;transform:translate(-50%,0);}
+  .modebtn.campaignbtn.sel{background:linear-gradient(180deg,#8fe35c,#3d8a34);color:#10240c;border-color:#2c6e2e;
+    box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 24px rgba(140,230,90,.65);}
+  .modebtn.campaignbtn.sel small{color:#1f4420;}
+  #campaign .panel,#draft .panel{max-width:980px;width:96vw;}
+  #campaign h1,#draft h1{font-size:38px;}
+  #mapwrap{position:relative;height:330px;margin:14px 10px 4px;border-radius:18px;overflow:hidden;
+    background:radial-gradient(420px 220px at 12% 85%,rgba(69,183,255,.35),transparent 65%),
+      radial-gradient(420px 240px at 88% 12%,rgba(255,122,69,.38),transparent 65%),
+      linear-gradient(160deg,#0d2a3a,#14264d 55%,#2a1745);border:1px solid var(--line);}
+  #mapwrap svg{position:absolute;inset:0;width:100%;height:100%;}
+  .mapnode{position:absolute;transform:translate(-50%,-50%);width:132px;text-align:center;background:rgba(10,18,36,.88);
+    color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:9px 6px 8px;box-shadow:0 12px 26px rgba(0,0,0,.6);}
+  .mapnode .face{height:52px;} .mapnode .face svg{height:52px;}
+  .mapnode b{display:block;font-size:13.5px;line-height:1.15;} .mapnode small{display:block;color:var(--dim);font-size:11px;line-height:1.3;margin-top:2px;}
+  .mapnode:hover:not(:disabled){border-color:var(--gold2);transform:translate(-50%,-54%) scale(1.05);}
+  .mapnode.locked{filter:grayscale(.9) brightness(.55);cursor:not-allowed;}
+  .mapnode.cleared{border-color:#8fe35c;box-shadow:0 0 20px rgba(140,230,90,.55);}
+  .mapnode .stageno{position:absolute;top:-11px;left:-9px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,#fff3c4,#f2b64f);color:#4a2c05;font-weight:bold;border:2px solid #7a4d12;}
+  #draftrow{display:flex;gap:18px;justify-content:center;margin-top:16px;}
+  .reliccard{width:238px;min-height:236px;border-radius:18px;padding:20px 18px;color:#33241a;text-align:center;
+    background:linear-gradient(165deg,#fff6da,#f3dfae 55%,#dfba78);border:3px solid #c07c1c;
+    box-shadow:0 18px 38px rgba(0,0,0,.65),0 0 24px rgba(255,190,80,.45);transition:transform .15s;}
+  .reliccard:hover{transform:translateY(-9px) scale(1.03);}
+  .reliccard .ricon{font-size:58px;filter:drop-shadow(0 5px 8px rgba(0,0,0,.4));}
+  .reliccard b{display:block;font-size:21px;margin:8px 0 6px;}
+  .reliccard p{font-size:15px;color:#5a4126;line-height:1.5;}
+  .reliccard .rpick{display:inline-block;margin-top:13px;font-weight:bold;letter-spacing:2px;color:#7a4d12;}
+  #draftpicked{margin-top:14px;color:var(--gold2);letter-spacing:1px;font-size:14px;min-height:20px;}
+  .fan{height:98px;margin-bottom:0;} .fan .card{scale:.46;}
+  .hero{flex-wrap:nowrap;gap:9px;padding-left:34px;padding-right:30px;} .hero .lifebar{width:138px;flex:none;} .hname{white-space:nowrap;} .relicchip{white-space:nowrap;} #resobadge{white-space:nowrap;} .energy{white-space:nowrap;font-size:15px;}
+  .panel h1{font-size:40px;} .modebtn{padding:7px 20px;} #codexbtn{padding:11px 26px;} .bigbtn{padding:12px 40px;}
+  .panel p{font-size:15.5px;}
+
   /* ---------- accessibility (no change to the default look) ---------- */
   button:focus-visible, #hand .card:focus-visible, .slot.targetable:focus-visible{
         outline:3px solid var(--gold2); outline-offset:3px;}
@@ -346,7 +400,8 @@
     *, *::before, *::after{
         animation-duration:.01ms !important; animation-iteration-count:1 !important;
         transition-duration:.01ms !important;}
-    .slot.targetable, #resobadge, .hanglantern, #heroart, #fog, .card.legendary{animation:none;}
+    .slot.targetable, #resobadge, .hanglantern, #heroart, #fog, .card.legendary, .card.onboard .art svg{animation:none;}
+    body.shake #app{animation:none;}
     #hand .card:hover, .slot.targetable:hover{transform:none;}
   }
 </style>
@@ -365,6 +420,7 @@
     <div class="pill">ROUND <b id="roundnum">1</b></div>
     <div class="pill">SCORE <b id="scorenum">0</b></div>
     <div class="pill" id="diffpill">⚔ <b id="diffname">NORMAL</b></div>
+    <button class="iconbtn" id="musicbtn" title="Toggle generative music" aria-label="Toggle generative background music" aria-pressed="false">♪ Music</button>
     <button class="iconbtn" id="soundbtn" title="Toggle sound (M)" aria-label="Toggle sound" aria-pressed="false">🔊 Sound</button>
     <button class="iconbtn" id="codexbtn2" title="Card codex (C)" aria-label="Open the card codex">📖 Codex</button>
     <button class="iconbtn" id="helpbtn" title="How to play (H)" aria-label="How to play">? Help</button>
@@ -395,6 +451,7 @@
     <div class="lifenum">♥ <span id="mylife">24</span></div>
     <div class="energy" id="energy" role="img" aria-label="Lantern-light energy"></div>
     <div id="resobadge" role="status">✦ RESONANCE +1 ⚔</div>
+    <div id="relicbar" role="status" aria-label="Chosen relics"></div>
     <div class="spacer"></div>
     <div class="deckcount" id="mydeck">Deck 15</div>
   </div>
@@ -416,7 +473,7 @@
     <h1 id="titlename">LANTERN DUEL</h1>
     <h2>CARDS OF THE EMBER COURT</h2>
     <p>The Gloam Keeper has stolen the court's last lantern. Win it back in a
-       three-lane card duel of ember, tide, thorn and star spirits.</p>
+       three-lane card duel of ember, tide, thorn and star spirits. Draft relics, clear the 5-stage campaign, earn achievements.</p>
     <div class="fan" id="fan" aria-hidden="true"></div>
     <div class="rules">
       <div class="rulebox"><b>🃏 SUMMON</b>Spend lantern-light ◆ to summon spirits into 3 lanes. Two spirits of one element resonate: both gain +1 ⚔.</div>
@@ -426,6 +483,7 @@
     <div id="moderow" role="group" aria-label="Choose game mode">
       <button class="modebtn sel" data-mode="quick" aria-pressed="true">🏮 QUICK DUEL<small>Classic three-lane duel vs the Keeper</small></button>
       <button class="modebtn bossbtn" data-mode="boss" aria-pressed="false">👑 BOSS: THE GLOAM KEEPER<small>♥36 · summons shadows · enrages at half health</small></button>
+      <button class="modebtn campaignbtn" data-mode="campaign" aria-pressed="false">🗺 CAMPAIGN<small>5 stages · stage rules · unlock the road</small></button>
     </div>
     <div id="diffrow" role="group" aria-label="Choose difficulty">
       <span class="difflabel">DIFFICULTY</span>
@@ -437,8 +495,9 @@
       <button id="codexbtn" aria-label="Open the card codex">📖 CARD CODEX</button>
       <button class="bigbtn" id="startbtn" aria-label="Start the duel">▶ &nbsp;START THE DUEL</button>
     </div>
+    <div id="achwall" aria-label="Achievements"></div>
     <div id="statsline" role="status"></div>
-    <p style="margin-top:8px; font-size:13px; color:var(--dim)">18 spirits · 5 spells · 4 rarities · boss mode · mouse or keyboard · <kbd>1</kbd>–<kbd>7</kbd> pick · <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> lane · <kbd>F</kbd> flare · <kbd>C</kbd> codex · <kbd>Enter</kbd> end turn</p>
+    <p style="margin-top:8px; font-size:13px; color:var(--dim)">24 spirits · 7 spells · 31-card codex · campaign · relic draft · achievements · mouse or keyboard · <kbd>1</kbd>–<kbd>7</kbd> pick · <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> lane · <kbd>F</kbd> flare · <kbd>C</kbd> codex · <kbd>Enter</kbd> end turn</p>
   </div>
 </div>
 
@@ -462,21 +521,43 @@
 <div class="overlay hidden" id="codex" role="dialog" aria-modal="true" aria-labelledby="codextitle">
   <div class="panel">
     <h1 id="codextitle">📖 CARD CODEX</h1>
-    <h2>EVERY SPIRIT &amp; SPELL OF THE EMBER COURT</h2>
+    <h2>24 SPIRITS &amp; 7 SPELLS OF THE EMBER COURT</h2>
     <div id="codexgrid"></div>
     <button class="bigbtn" id="codexclose" aria-label="Close the card codex">✕ &nbsp;CLOSE CODEX</button>
   </div>
 </div>
+<div class="overlay hidden" id="campaign" role="dialog" aria-modal="true" aria-labelledby="campaigntitle">
+  <div class="panel">
+    <h1 id="campaigntitle">🗺 THE LANTERN ROAD</h1>
+    <h2>FIVE KEEPERS GUARD THE EMBER COURT</h2>
+    <div id="mapwrap"></div>
+    <p id="campaignnote" style="font-size:14px;color:var(--dim)"></p>
+    <button class="bigbtn" id="campaignclose" aria-label="Back to title">← &nbsp;BACK</button>
+  </div>
+</div>
+<div class="overlay hidden" id="draft" role="dialog" aria-modal="true" aria-labelledby="drafttitle">
+  <div class="panel">
+    <h1 id="drafttitle">🏺 CHOOSE A RELIC</h1>
+    <h2 id="draftsub">DRAFT 1 OF 3 — BUILD YOUR LANTERN</h2>
+    <div id="draftrow"></div>
+    <div id="draftpicked" role="status"></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <script>
 'use strict';
-/* Lantern Duel v3 — an original three-lane card battler.
+/* Lantern Duel v4 — an original three-lane card battler.
    Summon ember/tide/thorn/star spirits with lantern-light, resonate pairs of
    one element for +1 attack, fire your Lantern Flare hero skill, end your
    turn to attack lane by lane, and relight the Ember Court. Three
    difficulties, 18 hand-drawn SVG spirits, 4 rarities, zero assets.
-   v3 adds violet spell cards (AoE, freeze, mend, draw, surge — the AI casts
+   v4 adds a 5-stage campaign map with per-stage rules and unlocks, a
+   3-pick relic draft before every duel, 6 new spirits (2 legendary) and
+   2 new spells (31-card codex), 8 achievements with toasts, idle spirit
+   animation, attack trails, screen shake, generative WebAudio music and
+   victory fireworks. v3 added violet spell cards (AoE, freeze, mend, draw, surge — the AI casts
    them too), a Boss mode (the Keeper summons shadow spirits and enrages at
    half health), S/A/B victory grades, a full card codex, turn banners,
    drifting ember particles and a localStorage win/loss record. */
@@ -600,6 +681,42 @@ function spiritSVG(art, elem){
       ${eye(39,38,4.4)}${eye(61,38,4.4)}<path d="M50 46 l-5 7 h10Z" fill="#e8a81c"/>
       <path d="M38 62 q4 4 8 0 M54 62 q4 4 8 0" stroke="${b}" stroke-width="3" fill="none" stroke-linecap="round"/>
       <circle cx="50" cy="14" r="4" fill="${g}"/>`,
+    tiger:`<path d="M24 34 L14 12 L38 20Z" fill="${a}"/><path d="M76 34 L86 12 L62 20Z" fill="${a}"/>
+      <ellipse cx="50" cy="46" rx="28" ry="25" fill="${a}"/><ellipse cx="50" cy="56" rx="15" ry="11" fill="#fff3d8"/>
+      <path d="M50 22 v10 M36 26 l5 9 M64 26 l-5 9 M24 44 h12 M76 44 h-12" stroke="${b}" stroke-width="4" stroke-linecap="round"/>
+      ${eye(40,44,3.4)}${eye(60,44,3.4)}<ellipse cx="50" cy="54" rx="5" ry="3.6" fill="#5a1c08"/>
+      <path d="M42 62 l3 7 3-6 M53 63 l3 6 3-7" fill="#fff8e6"/>
+      <path d="M34 18 q16-12 32 0 q-16 7-32 0Z" fill="${g}"/>`,
+    kirin:`<path d="M50 4 L56 24 L44 24Z" fill="${g}"/><path d="M30 30 Q12 44 18 66 Q28 50 36 44Z" fill="${b}"/>
+      <path d="M70 30 Q88 44 82 66 Q72 50 64 44Z" fill="${b}"/>
+      <ellipse cx="50" cy="46" rx="22" ry="24" fill="${a}"/><ellipse cx="50" cy="57" rx="12" ry="10" fill="${g}"/>
+      <path d="M32 28 q-8-12-18-12 q6 12 14 16 M68 28 q8-12 18-12 q-6 12-14 16" fill="${g}"/>
+      ${eye(42,43,3.2)}${eye(58,43,3.2)}<ellipse cx="46" cy="56" rx="2.2" ry="1.7" fill="${b}"/><ellipse cx="54" cy="56" rx="2.2" ry="1.7" fill="${b}"/>
+      <circle cx="50" cy="32" r="5" fill="#fff3c4"/>`,
+    turtle:`<ellipse cx="50" cy="50" rx="34" ry="22" fill="${b}"/><ellipse cx="50" cy="46" rx="28" ry="18" fill="${a}"/>
+      <path d="M34 34 h32 M30 48 h40 M42 30 v32 M58 30 v32" stroke="${g}" stroke-width="3" opacity=".75"/>
+      <circle cx="84" cy="42" r="11" fill="${a}"/>${eye(87,40,3)}
+      <path d="M24 62 l-12 8 15 2 M72 64 l10 9-15 0" fill="${a}"/>
+      <path d="M40 24 q10-12 22-4 q-11 6-22 4Z" fill="${g}"/>`,
+    moth:`<ellipse cx="26" cy="38" rx="23" ry="15" fill="${a}" transform="rotate(-26 26 38)"/>
+      <ellipse cx="74" cy="38" rx="23" ry="15" fill="${a}" transform="rotate(26 74 38)"/>
+      <ellipse cx="30" cy="58" rx="17" ry="11" fill="${b}" transform="rotate(24 30 58)"/>
+      <ellipse cx="70" cy="58" rx="17" ry="11" fill="${b}" transform="rotate(-24 70 58)"/>
+      <circle cx="25" cy="35" r="6" fill="${g}"/><circle cx="75" cy="35" r="6" fill="${g}"/>
+      <ellipse cx="50" cy="48" rx="11" ry="22" fill="${g}"/><circle cx="50" cy="27" r="10" fill="${a}"/>
+      <path d="M44 20 Q34 6 24 8 M56 20 Q66 6 76 8" stroke="${g}" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      ${eye(46,27,2.6)}${eye(54,27,2.6)}`,
+    stag:`<path d="M36 30 Q20 18 22 4 M36 30 Q28 14 14 12 M64 30 Q80 18 78 4 M64 30 Q72 14 86 12" stroke="#8a6428" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M28 34 L14 24 L24 44Z" fill="${a}"/><path d="M72 34 L86 24 L76 44Z" fill="${a}"/>
+      <ellipse cx="50" cy="48" rx="23" ry="24" fill="${a}"/><ellipse cx="50" cy="59" rx="12" ry="10" fill="${g}"/>
+      ${eye(41,45,3.2)}${eye(59,45,3.2)}<ellipse cx="50" cy="57" rx="5" ry="3.6" fill="#24350f"/>
+      <circle cx="50" cy="30" r="6" fill="#ffb347"/><path d="M38 66 q12 8 24 0" stroke="${b}" stroke-width="4" fill="none"/>`,
+    bat:`<path d="M42 42 Q14 24 4 42 Q16 44 14 56 Q28 48 40 56Z" fill="${b}"/>
+      <path d="M58 42 Q86 24 96 42 Q84 44 86 56 Q72 48 60 56Z" fill="${b}"/>
+      <path d="M36 28 L30 10 L46 20Z" fill="${a}"/><path d="M64 28 L70 10 L54 20Z" fill="${a}"/>
+      <ellipse cx="50" cy="46" rx="19" ry="20" fill="${a}"/>${eye(43,43,3.2)}${eye(57,43,3.2)}
+      <path d="M42 55 Q50 61 58 55" stroke="#5a1c08" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M45 57 l3 7 3-6 M52 58 l3 6 3-7" fill="#fff8e6"/>`,
   };
   return `<svg viewBox="0 0 100 78" role="img" aria-hidden="true">${A[art] || A.lantern}</svg>`;
 }
@@ -624,6 +741,12 @@ const POOL = [
   ['Eclipse Owl','star',3,4,3,'owl','rare','It sees through every shadow.',''],
   ['Comet Knight','star',4,5,4,'knight','epic','She rides the falling light.',''],
   ['Dawn Dragon','star',6,8,8,'dragon','legendary','Spark: deal 2 to the Keeper.','spark2'],
+  ['Gloom Bat','ember',2,3,2,'bat','common','Spark: deal 1 to the Keeper.','spark1'],
+  ['Abyss Turtle','tide',3,2,8,'turtle','rare','Guard: +2 ♥ to your other spirits.','guard'],
+  ['Antler Stag','thorn',4,5,5,'stag','epic','Rally: your spirits gain +1 ⚔.','rally'],
+  ['Lunar Moth','star',2,3,3,'moth','rare','Draw a card.','draw'],
+  ['Solar Tiger','ember',6,8,7,'tiger','legendary','Spark: deal 2 to the Keeper.','spark2'],
+  ['Celestial Kirin','star',6,7,9,'kirin','legendary','Draw a card. Mend 1 ♥.','drawmend'],
 ];
 /* spell cards: name, element, cost, icon, rarity, text, effect.
    Cast by selecting then clicking again; the Keeper casts them too. */
@@ -633,6 +756,8 @@ const SPELLS = [
   ['Radiant Mend','thorn',2,'mend','rare','Restore 5 ♥ to you, +1 ♥ to your spirits.','bigmend'],
   ['Thorn Surge','thorn',2,'surge','rare','Your spirits gain +1 ⚔ and +1 ♥.','surge'],
   ['Ember Nova','ember',3,'nova','epic','Deal 2 damage to ALL foe spirits.','aoe2'],
+  ['Lantern Aegis','star',2,'aegis','rare','Gain 4 ♥ and your spirits +2 ♥.','shield'],
+  ['Meteor Fall','ember',4,'meteor','epic','Deal 3 damage to ALL foe spirits.','aoe3'],
 ];
 function spellSVG(icon){
   const I = {
@@ -648,6 +773,11 @@ function spellSVG(icon){
     insight:`<path d="M50 6 L57 32 L84 39 L57 46 L50 72 L43 46 L16 39 L43 32Z" fill="#ffd98a"/>
       <circle cx="50" cy="39" r="7" fill="#fff3c4"/>
       <circle cx="24" cy="14" r="3.4" fill="#c792ff"/><circle cx="78" cy="62" r="3.4" fill="#c792ff"/>`,
+    meteor:`<circle cx="62" cy="52" r="17" fill="#ff8a4d"/><circle cx="56" cy="47" r="5" fill="#ffd98a"/><circle cx="68" cy="58" r="4" fill="#a8321f"/>
+      <path d="M52 40 L14 8 M62 36 L30 4 M46 50 L8 30" stroke="#ffd98a" stroke-width="6" stroke-linecap="round"/>`,
+    aegis:`<path d="M50 6 L82 16 V40 Q82 64 50 74 Q18 64 18 40 V16Z" fill="#7a4fd0"/>
+      <path d="M50 13 L74 20 V40 Q74 58 50 67 Q26 58 26 40 V20Z" fill="#c792ff"/>
+      <ellipse cx="50" cy="40" rx="11" ry="14" fill="#ffb347"/><ellipse cx="50" cy="40" rx="5" ry="11" fill="#fff3c4"/>`,
     surge:`<path d="M50 72 Q46 44 50 22" stroke="#2c6e2e" stroke-width="7" fill="none" stroke-linecap="round"/>
       <path d="M49 46 Q26 48 18 28 Q42 26 49 40Z" fill="#7ed957"/>
       <path d="M51 36 Q74 38 82 18 Q58 16 51 30Z" fill="#8fe35c"/>
@@ -673,7 +803,58 @@ const DIFFS = {
 };
 let difficulty = 'normal';
 let uid = 0;
-let mode = 'quick'; /* 'quick' | 'boss' */
+let mode = 'quick'; /* 'quick' | 'boss' | 'campaign' */
+let campaignStage = 0;
+function isBoss(){ return mode === 'boss' || (mode === 'campaign' && campaignStage === 4); }
+/* relic draft: pick 3 of 6 before every duel */
+const RELICS = [
+  {id:'energy', icon:'🏮', name:'Twin Lanterns', text:'+1 lantern-light every turn (start ◆4, cap ◆7).'},
+  {id:'might', icon:'⚔️', name:'Ember Brand', text:'Your spirits enter with +1 ⚔.'},
+  {id:'cheap', icon:'✦', name:'Spellthread', text:'Your spell cards cost ◆1 less.'},
+  {id:'vitality', icon:'♥', name:'Heartwood Charm', text:'+6 max ♥ and start healed by 6.'},
+  {id:'flare', icon:'🔥', name:'Flare Lens', text:'Lantern Flare costs ◆1 and deals 3 damage.'},
+  {id:'compass', icon:'🧭', name:'Star Compass', text:'Draw 2 extra cards at the start.'},
+];
+const hasRelic = id => (S.relics||[]).includes(id);
+/* campaign: 5 keepers, each with a stage rule */
+const STAGES = [
+  {name:'Pond Sprite Warden', sub:'STAGE 1 · TIDE MENDS HIM', art:'sprite', elem:'tide', life:20, rule:'tide',
+   ruleText:'🌊 Tide rule: he mends 1 ♥ each round.', x:10, y:78},
+  {name:'Briar Witch', sub:'STAGE 2 · THORNS BITE BACK', art:'witch', elem:'thorn', life:24, rule:'thorn',
+   ruleText:'🌿 Thorn rule: your attackers take 1 reflected damage.', x:30, y:46},
+  {name:'Eclipse Owl', sub:'STAGE 3 · STARLIGHT DRAWS', art:'owl', elem:'star', life:27, rule:'star',
+   ruleText:'✨ Star rule: he draws an extra card each round.', x:50, y:70},
+  {name:'Phoenix Herald', sub:'STAGE 4 · EMBERS BURN YOU', art:'phoenix', elem:'ember', life:30, rule:'ember',
+   ruleText:'🔥 Ember rule: your lantern burns for 1 ♥ each round.', x:71, y:38},
+  {name:'The Gloam Keeper', sub:'FINAL · SUMMONS & ENRAGES', art:'boss', elem:'star', life:36, rule:'boss',
+   ruleText:'👑 Final: summons Shadow Wisps, enrages at half health.', x:90, y:16},
+];
+const curStage = () => mode === 'campaign' ? STAGES[campaignStage] : null;
+/* achievements */
+const ACHS = [
+  {id:'first', icon:'🏮', name:'First Light', text:'Win a duel'},
+  {id:'boss', icon:'👑', name:'Boss Killer', text:'Beat the Boss Keeper'},
+  {id:'gradeS', icon:'★', name:'S Grade', text:'Earn an S victory grade'},
+  {id:'reso', icon:'✦', name:'Resonance Master', text:'Trigger element resonance'},
+  {id:'spell3', icon:'🪄', name:'Spellweaver', text:'Cast 3 spells in one duel'},
+  {id:'legend', icon:'🐉', name:'Legend Caller', text:'Summon a legendary spirit'},
+  {id:'campaign', icon:'🗺', name:'Road Walker', text:'Clear a campaign stage'},
+  {id:'flawless', icon:'💎', name:'Unsnuffed', text:'Win with ♥20 or more left'},
+];
+function achSet(){ try{ return new Set(JSON.parse(localStorage.getItem('lanternDuelAchs')||'[]')); }catch(e){ return new Set(); } }
+function unlockAch(id){
+  const set = achSet(); if(set.has(id)) return; set.add(id);
+  try{ localStorage.setItem('lanternDuelAchs', JSON.stringify([...set])); }catch(e){}
+  const a = ACHS.find(x=>x.id===id);
+  if(a){ const t=$('toast'); t.textContent = `🏆 Achievement — ${a.icon} ${a.name}: ${a.text}`;
+    t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), 3200); sfx.reso(); }
+  renderAchs();
+}
+function renderAchs(){
+  const set = achSet();
+  $('achwall').innerHTML = ACHS.map(a=>
+    `<span class="ach${set.has(a.id)?' got':''}" title="${a.text}">${a.icon} ${a.name}</span>`).join('');
+}
 function makeCard(def){
   return { id:++uid, kind:'spirit', name:def[0], elem:def[1], cost:def[2], atk:def[3], hp:def[4],
            maxhp:def[4], art:def[5], rarity:def[6], text:def[7], effect:def[8], fresh:false, frozen:false };
@@ -682,9 +863,10 @@ function makeSpell(def){
   return { id:++uid, kind:'spell', name:def[0], elem:def[1], cost:def[2], atk:0, hp:0,
            maxhp:0, art:def[3], rarity:def[4], text:def[5], effect:def[6], fresh:false, frozen:false };
 }
-function buildDeck(){
+function buildDeck(bias){
   const deck = [];
-  for(const def of POOL){ deck.push(makeCard(def)); if(def[2] <= 3) deck.push(makeCard(def)); }
+  for(const def of POOL){ deck.push(makeCard(def)); if(def[2] <= 3) deck.push(makeCard(def));
+    if(bias && def[1] === bias) deck.push(makeCard(def)); }
   for(const def of SPELLS){ deck.push(makeSpell(def)); if(def[2] <= 2) deck.push(makeSpell(def)); }
   return shuffle(deck);
 }
@@ -692,23 +874,40 @@ function buildDeck(){
 const S = {};
 function reset(){
   const d = DIFFS[difficulty];
-  const boss = mode === 'boss';
-  const foeLife = boss ? {easy:30, normal:36, hard:42}[difficulty] : d.foeLife;
+  const boss = isBoss(), st = curStage();
+  const foeLife = st ? st.life + (difficulty==='easy' ? -4 : difficulty==='hard' ? 6 : 0)
+                : boss ? {easy:30, normal:36, hard:42}[difficulty] : d.foeLife;
   S.round = 1; S.score = 0; S.over = false; S.busy = false; S.selected = -1;
-  S.flareUsed = false; S.playedThisTurn = 0; S.enraged = false; S.recorded = false;
-  S.foeEnergyCap = d.foeEnergyCap + (boss ? 1 : 0);
-  S.me  = { life:24, maxlife:24, energy:3, maxEnergy:3, hand:[], deck:buildDeck(), board:[null,null,null] };
-  S.foe = { life:foeLife, maxlife:foeLife, energy:3, maxEnergy:3, hand:[], deck:buildDeck(), board:[null,null,null] };
+  S.flareUsed = false; S.playedThisTurn = 0; S.enraged = false; S.recorded = false; S.spellsCast = 0;
+  if(!S.relics) S.relics = [];
+  S.foeEnergyCap = d.foeEnergyCap + (boss ? 1 : 0) + (st ? Math.floor(campaignStage/2) : 0);
+  const myLife = 24 + (hasRelic('vitality') ? 6 : 0);
+  const myEnergy = 3 + (hasRelic('energy') ? 1 : 0);
+  S.me  = { life:myLife, maxlife:myLife, energy:myEnergy, maxEnergy:myEnergy, hand:[], deck:buildDeck(), board:[null,null,null] };
+  S.foe = { life:foeLife, maxlife:foeLife, energy:3, maxEnergy:3, hand:[], deck:buildDeck(st && st.elem), board:[null,null,null] };
+  if(hasRelic('cheap')) S.me.deck.forEach(c=>{ if(c.kind==='spell') c.cost = Math.max(0, c.cost-1); });
   for(let i=0;i<5;i++){ draw(S.me); draw(S.foe); }
+  if(hasRelic('compass')){ draw(S.me); draw(S.me); }
   ensureSpell(S.me); ensureSpell(S.foe); /* every opening hand holds a spell */
-  $('diffname').textContent = (boss ? '👑 BOSS · ' : '') + d.label;
-  $('foename').innerHTML = boss ? 'The Gloam Keeper <span class="bosstag">👑 BOSS</span>' : 'The Gloam Keeper';
-  $('foesub').textContent = boss ? 'SUMMONS SHADOWS · ENRAGES AT HALF' : 'KEEPER OF THE UNLIT HALL';
+  $('diffname').textContent = st ? `🗺 STAGE ${campaignStage+1}/5 · ${d.label}`
+                              : (boss ? '👑 BOSS · ' : '') + d.label;
+  $('foename').innerHTML = st ? `${st.name}${boss ? ' <span class="bosstag">👑 FINAL BOSS</span>' : ''}`
+                         : boss ? 'The Gloam Keeper <span class="bosstag">👑 BOSS</span>' : 'The Gloam Keeper';
+  $('foesub').textContent = st ? st.sub : boss ? 'SUMMONS SHADOWS · ENRAGES AT HALF' : 'KEEPER OF THE UNLIT HALL';
   $('foeavatar').className = 'avatar foe' + (boss ? ' boss' : '');
-  $('foeavatar').innerHTML = boss ? bossSVG() : spiritSVG('owl','star');
-  $('startbtn').innerHTML = boss ? '👑 &nbsp;FACE THE BOSS' : '▶ &nbsp;START THE DUEL';
-  log(boss ? 'The Boss Keeper looms over the unlit hall. Take back the lantern!'
+  $('foeavatar').innerHTML = boss ? bossSVG() : spiritSVG(st ? st.art : 'owl', st ? st.elem : 'star');
+  $('startbtn').innerHTML = mode==='campaign' ? '🗺 &nbsp;OPEN THE LANTERN ROAD'
+                          : boss ? '👑 &nbsp;FACE THE BOSS' : '▶ &nbsp;START THE DUEL';
+  log(st ? `${st.ruleText} Draft your relics and duel, Keeper!`
+      : boss ? 'The Boss Keeper looms over the unlit hall. Take back the lantern!'
            : 'Light your lantern. The Gloam Keeper is watching.');
+  renderRelics();
+}
+function renderRelics(){
+  $('relicbar').innerHTML = (S.relics||[]).map(id=>{
+    const r = RELICS.find(x=>x.id===id);
+    return r ? `<span class="relicchip" title="${r.text}">${r.icon} ${r.name}</span>` : '';
+  }).join('');
 }
 function ensureSpell(p){
   if(p.hand.some(c=>c.kind==='spell')) return;
@@ -774,6 +973,24 @@ function slashAt(el, still){
   if(!still) setTimeout(()=>d.remove(), 400);
 }
 
+function shake(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.body.classList.remove('shake'); void document.body.offsetWidth;
+  document.body.classList.add('shake');
+  setTimeout(()=>document.body.classList.remove('shake'), 420);
+}
+function trailAt(fromEl, toEl){
+  if(!fromEl || !toEl || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
+  const x1 = a.left + a.width/2, y1 = a.top + a.height/2;
+  const x2 = b.left + b.width/2, y2 = b.top + b.height/2;
+  const d = document.createElement('div'); d.className = 'trail';
+  d.style.left = x1 + 'px'; d.style.top = y1 + 'px';
+  d.style.width = Math.hypot(x2-x1, y2-y1) + 'px';
+  d.style.transform = `rotate(${Math.atan2(y2-y1, x2-x1)}rad)`;
+  document.body.appendChild(d); setTimeout(()=>d.remove(), 470);
+}
+
 /* ---------- turn banner ---------- */
 function showBanner(text, foe, still){
   const b = $('banner');
@@ -812,6 +1029,7 @@ function cardHTML(c, cls, key, attrs, board){
   </div>`;
 }
 function render(){
+  renderRelics();
   $('roundnum').textContent = S.round;
   $('scorenum').textContent = S.score;
   $('mylife').textContent = Math.max(0,S.me.life);
@@ -861,7 +1079,9 @@ function render(){
     || '<div style="color:var(--dim);font-style:italic;padding-bottom:80px">Your hand is empty — end the turn to draw.</div>';
 
   $('endturn').disabled = S.busy || S.over;
-  $('flare').disabled = S.busy || S.over || S.flareUsed || S.me.energy < 2;
+  const flareCost = hasRelic('flare') ? 1 : 2, flareDmg = hasRelic('flare') ? 3 : 2;
+  $('flare').innerHTML = `🔥 LANTERN FLARE ◆${flareCost}<small>HERO SKILL · ${flareDmg} DMG · 1/TURN</small>`;
+  $('flare').disabled = S.busy || S.over || S.flareUsed || S.me.energy < flareCost;
   document.querySelectorAll('#hand .card').forEach((el,i)=>{
     el.addEventListener('click', ()=>selectCard(i));
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -917,7 +1137,7 @@ function selectCard(i){
 }
 /* ---------- spells ---------- */
 function spellUsable(c, owner, rival){
-  if(c.effect === 'aoe2') return rival.board.some(Boolean);
+  if(c.effect.startsWith('aoe')) return rival.board.some(Boolean);
   if(c.effect === 'freeze') return rival.board.some(o=>o && !o.frozen);
   if(c.effect === 'surge') return owner.board.some(Boolean);
   return true;
@@ -925,11 +1145,16 @@ function spellUsable(c, owner, rival){
 function castSpell(c, owner, rival, mine){
   /* applies the spell; returns the log message */
   const who = mine ? 'You cast' : 'The Keeper casts';
-  if(c.effect === 'aoe2'){
-    let kills = 0;
-    rival.board.forEach((o,i)=>{ if(o){ o.hp -= 2; if(o.hp <= 0){ rival.board[i] = null; kills++; } } });
+  if(c.effect.startsWith('aoe')){
+    const n = +c.effect.slice(3); let kills = 0;
+    rival.board.forEach((o,i)=>{ if(o){ o.hp -= n; if(o.hp <= 0){ rival.board[i] = null; kills++; } } });
     if(mine) S.score += 25 + kills * 15;
-    return `✦ ${who} Ember Nova! Fire washes every ${mine?'foe':'one of your'} spirit${kills?` — ${kills} dissolve${kills>1?'':'s'} into sparks`:''}!`;
+    return `✦ ${who} ${c.name}! ${n} damage washes every ${mine?'foe':'one of your'} spirit${kills?` — ${kills} dissolve${kills>1?'':'s'} into sparks`:''}!`;
+  }
+  if(c.effect === 'shield'){
+    owner.maxlife += 4; owner.life += 4;
+    owner.board.forEach(o=>{ if(o){ o.hp += 2; o.maxhp += 2; } });
+    return `✦ ${who} Lantern Aegis! ${mine?'You gain':'He gains'} 4 ♥ and ${mine?'your':'his'} spirits +2 ♥.`;
   }
   if(c.effect === 'freeze'){
     const targets = rival.board.filter(o=>o && !o.frozen)
@@ -965,14 +1190,15 @@ function castPlayerSpell(i){
   S.me.energy -= c.cost;
   S.me.hand.splice(i,1);
   S.selected = -1;
-  S.playedThisTurn++;
+  S.playedThisTurn++; S.spellsCast++;
+  if(S.spellsCast >= 3) unlockAch('spell3');
   sfx.spell();
   let msg = castSpell(c, S.me, S.foe, true);
   if(S.playedThisTurn === 2){ S.score += 10; msg += ' Combo ×2 (+10 score).'; }
   if(S.playedThisTurn === 3){ S.score += 20; msg += ' Combo ×3 (+20 score)!'; }
   log(msg);
   render();
-  if(c.effect === 'aoe2') S.foe.board.forEach(o=>{ if(o){ slashAt(cardEl(o.id)); floaterAt(cardEl(o.id),'-2'); } });
+  if(c.effect.startsWith('aoe')){ shake(); S.foe.board.forEach(o=>{ if(o){ slashAt(cardEl(o.id)); floaterAt(cardEl(o.id),'-'+c.effect.slice(3)); } }); }
   if(c.effect === 'freeze'){ const f = S.foe.board.find(o=>o && o.frozen);
     if(f) floaterAt(cardEl(f.id), '❄', 'buff'); }
   if(c.effect === 'bigmend') floaterAt($('myavatar'), '+5 ♥', 'heal');
@@ -1002,13 +1228,15 @@ function playSelected(laneIdx){
   S.me.hand.splice(S.selected,1);
   S.selected = -1;
   c.fresh = true;
+  if(hasRelic('might')) c.atk += 1;
+  if(c.rarity === 'legendary') unlockAch('legend');
   S.me.board[laneIdx] = c;
   S.playedThisTurn++;
   sfx.play();
   let msg = `${c.name} takes lane ${['Q','W','E'][laneIdx]}.${applyEffect(c,S.me,S.foe,true)}`;
   if(resonanceElems(S.me.board).length > resoBefore){
     msg += ` ✦ ${c.elem.toUpperCase()} RESONANCE — your ${c.elem} spirits gain +1 ⚔!`;
-    S.score += 15; sfx.reso();
+    S.score += 15; sfx.reso(); unlockAch('reso');
   }
   if(S.playedThisTurn === 2){ S.score += 10; msg += ' Combo ×2 (+10 score).'; }
   if(S.playedThisTurn === 3){ S.score += 20; msg += ' Combo ×3 (+20 score)!'; }
@@ -1017,13 +1245,14 @@ function playSelected(laneIdx){
   checkEnd();
 }
 function useFlare(){
-  if(S.busy || S.over || S.flareUsed || S.me.energy < 2) return;
-  S.me.energy -= 2; S.flareUsed = true; S.selected = -1;
-  S.foe.life -= 2; S.score += 20;
+  const cost = hasRelic('flare') ? 1 : 2, dmg = hasRelic('flare') ? 3 : 2;
+  if(S.busy || S.over || S.flareUsed || S.me.energy < cost) return;
+  S.me.energy -= cost; S.flareUsed = true; S.selected = -1;
+  S.foe.life -= dmg; S.score += 20;
   sfx.flare();
-  log('🔥 Lantern Flare! A lance of light burns the Gloam Keeper for 2.');
+  log(`🔥 Lantern Flare! A lance of light burns the Keeper for ${dmg}.`);
   render();
-  floaterAt($('foeavatar'), '-2');
+  floaterAt($('foeavatar'), '-' + dmg);
   slashAt($('foeavatar'));
   checkEnd();
 }
@@ -1047,7 +1276,13 @@ async function attackPhase(att, def, mine){
       log(`${a.name} strikes ${d.name} for ${dmg}${bonus(a.elem,d.elem)?' (element bonus!)':''}${atk>a.atk?' (resonance!)':''}.`);
       render();
       const del = cardEl(d.id);
+      trailAt(el, del);
       if(del){ del.classList.add('hit'); slashAt(del); floaterAt(del, '-' + dmg); }
+      if(mine && curStage() && curStage().rule === 'thorn' && d.hp > 0){
+        a.hp -= 1; floaterAt(el, '-1 🌿');
+        if(a.hp <= 0){ log(`🌿 Thorns bite back — ${a.name} dissolves!`); att.board[i] = null; }
+      }
+      render();
       await wait(440);
       if(d.hp <= 0){
         log(`${d.name} dissolves into sparks!`);
@@ -1062,6 +1297,7 @@ async function attackPhase(att, def, mine){
       if(mine) S.score += atk * 10;
       render();
       const heroEl = mine ? $('foeavatar') : $('myavatar');
+      trailAt(el, heroEl); shake();
       slashAt(heroEl); floaterAt(heroEl, '-' + atk);
       await wait(480);
     }
@@ -1074,10 +1310,13 @@ async function foeTurn(){
   S.foe.energy = S.foe.maxEnergy;
   draw(S.foe);
   if(d.smart === 2 && S.round % 3 === 0) draw(S.foe); /* hard: extra card every 3rd round */
-  showBanner(mode === 'boss' ? '👑 BOSS TURN' : '🌙 KEEPER TURN', true);
+  const st = curStage();
+  if(st && st.rule === 'tide'){ S.foe.life = Math.min(S.foe.maxlife, S.foe.life + 1); }
+  if(st && st.rule === 'star') draw(S.foe);
+  showBanner(isBoss() ? '👑 BOSS TURN' : '🌙 KEEPER TURN', true);
   log('The Gloam Keeper stirs…');
   render(); await wait(720);
-  if(mode === 'boss' && S.round % 3 === 0 && !S.over){
+  if(isBoss() && S.round % 3 === 0 && !S.over){
     const emptyLane = [0,1,2].find(i=>!S.foe.board[i]);
     if(emptyLane !== undefined){
       const shadow = makeCard(['Shadow Wisp','star',3,3,3,'owl','rare','A servant of the unlit hall.','']);
@@ -1096,7 +1335,8 @@ async function foeTurn(){
   while(guard++ < 5){
     /* the Keeper casts spells when they clearly pay off */
     const spell = S.foe.hand.find(c=>c.kind==='spell' && c.cost<=S.foe.energy && spellUsable(c,S.foe,S.me) && (
-      (c.effect==='aoe2' && S.me.board.filter(Boolean).length >= 2) ||
+      (c.effect.startsWith('aoe') && S.me.board.filter(Boolean).length >= 2) ||
+      (c.effect==='shield' && S.foe.life <= S.foe.maxlife * .5) ||
       (c.effect==='freeze' && S.me.board.some(o=>o && effAtk(o,S.me.board) >= 4)) ||
       (c.effect==='bigmend' && S.foe.life <= S.foe.maxlife * .45) ||
       (c.effect==='draw2' && S.foe.hand.length <= 3) ||
@@ -1107,7 +1347,7 @@ async function foeTurn(){
       sfx.spell();
       log(castSpell(spell, S.foe, S.me, false));
       render();
-      if(spell.effect === 'aoe2') S.me.board.forEach(o=>{ if(o){ slashAt(cardEl(o.id)); floaterAt(cardEl(o.id),'-2'); } });
+      if(spell.effect.startsWith('aoe')){ shake(); S.me.board.forEach(o=>{ if(o){ slashAt(cardEl(o.id)); floaterAt(cardEl(o.id),'-'+spell.effect.slice(3)); } }); }
       if(spell.effect === 'freeze'){ const f = S.me.board.find(o=>o && o.frozen);
         if(f) floaterAt(cardEl(f.id), '❄', 'buff'); }
       if(checkEnd()) return;
@@ -1145,6 +1385,10 @@ async function foeTurn(){
     await wait(580);
   }
   await attackPhase(S.foe, S.me, false);
+  if(st && st.rule === 'ember' && !S.over){
+    S.me.life -= 1; log('🔥 Ember rule: your lantern burns for 1 ♥.');
+    render(); floaterAt($('myavatar'), '-1'); shake(); await wait(480); checkEnd();
+  }
 }
 async function endTurn(){
   if(S.busy || S.over) return;
@@ -1153,7 +1397,7 @@ async function endTurn(){
   if(!S.over) await foeTurn();
   if(!S.over){
     S.round++;
-    S.me.maxEnergy = Math.min(6, 2 + S.round);
+    S.me.maxEnergy = Math.min(6 + (hasRelic('energy') ? 1 : 0), 2 + S.round + (hasRelic('energy') ? 1 : 0));
     S.me.energy = S.me.maxEnergy;
     S.flareUsed = false; S.playedThisTurn = 0;
     draw(S.me);
@@ -1164,7 +1408,7 @@ async function endTurn(){
   S.busy = false; render(); checkEnd();
 }
 function maybeEnrage(){
-  if(mode !== 'boss' || S.enraged || S.foe.life <= 0) return;
+  if(!isBoss() || S.enraged || S.foe.life <= 0) return;
   if(S.foe.life <= S.foe.maxlife / 2){
     S.enraged = true;
     S.foeEnergyCap += 1;
@@ -1187,12 +1431,12 @@ function recordStats(win, grade){
     const st = JSON.parse(localStorage.getItem('lanternDuelStats') || '{}');
     st.wins = (st.wins||0) + (win?1:0);
     st.losses = (st.losses||0) + (win?0:1);
-    if(win && mode === 'boss') st.bossWins = (st.bossWins||0) + 1;
+    if(win && isBoss()) st.bossWins = (st.bossWins||0) + 1;
     const rank = {S:3, A:2, B:1};
     if(win && (rank[grade]||0) > (rank[st.bestGrade]||0)) st.bestGrade = grade;
     localStorage.setItem('lanternDuelStats', JSON.stringify(st));
   }catch(e){ /* storage is optional */ }
-  showStats();
+  showStats(); renderAchs();
 }
 function showStats(){
   try{
@@ -1220,17 +1464,29 @@ function checkEnd(){
     $('finalrounds').textContent = S.round;
     $('finallife').textContent = Math.max(0,S.me.life);
     $('finaldiff').textContent = DIFFS[difficulty].label;
-    $('finalmode').textContent = mode === 'boss' ? '👑 BOSS' : 'QUICK DUEL';
+    $('finalmode').textContent = mode === 'campaign' ? `🗺 STAGE ${campaignStage+1}/5` : mode === 'boss' ? '👑 BOSS' : 'QUICK DUEL';
     const grade = victoryGrade(win);
+    if(win){
+      unlockAch('first');
+      if(isBoss()) unlockAch('boss');
+      if(grade === 'S') unlockAch('gradeS');
+      if(S.me.life >= 20) unlockAch('flawless');
+      if(mode === 'campaign'){
+        unlockAch('campaign');
+        try{ const u = Math.max(campaignStage + 1,
+              parseInt(localStorage.getItem('lanternCampaign') || '0', 10) || 0);
+             localStorage.setItem('lanternCampaign', String(Math.min(4, u))); }catch(e){}
+      }
+    }
     $('gradebadge').textContent = grade;
     $('gradebadge').setAttribute('aria-label', win ? `Victory grade ${grade}` : 'No grade in defeat');
     $('gradetext').innerHTML = win
-      ? `<b>GRADE ${grade}</b> — ${mode==='boss'?'👑 Boss: The Gloam Keeper':'Quick Duel'}<br>${S.round} rounds · ♥${Math.max(0,S.me.life)} left · ${DIFFS[difficulty].label}`
-      : `<b>NO GRADE</b> — ${mode==='boss'?'👑 Boss: The Gloam Keeper':'Quick Duel'}<br>Relight and duel again, Keeper.`;
+      ? `<b>GRADE ${grade}</b> — ${mode==='campaign'?`🗺 Campaign Stage ${campaignStage+1}: ${curStage().name}`:mode==='boss'?'👑 Boss: The Gloam Keeper':'Quick Duel'}<br>${S.round} rounds · ♥${Math.max(0,S.me.life)} left · ${DIFFS[difficulty].label}${S.relics.length?`<br>Relics: ${S.relics.map(id=>RELICS.find(r=>r.id===id).icon).join(' ')}`:''}`
+      : `<b>NO GRADE</b> — ${mode==='campaign'?`🗺 Campaign Stage ${campaignStage+1}: ${curStage().name}`:mode==='boss'?'👑 Boss: The Gloam Keeper':'Quick Duel'}<br>Relight and duel again, Keeper.`;
     recordStats(win, grade);
     setTimeout(()=>{
       $('endscreen').classList.remove('hidden');
-      if(win){ sfx.win(); emberConfetti(); } else sfx.lose();
+      if(win){ sfx.win(); emberConfetti(); fireworks(); } else sfx.lose();
     }, 650);
     render();
     return true;
@@ -1260,6 +1516,31 @@ function emberConfetti(){
   })(t0);
 }
 
+function fireworks(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = $('confetti'), ctx = cv.getContext('2d');
+  cv.width = innerWidth; cv.height = innerHeight; cv.style.display = 'block';
+  const cols = ['#ffd98a','#ff7a45','#c792ff','#8fe35c','#4fc3ff','#ff6fd0'];
+  const bursts = Array.from({length:7}, (_,k)=>({
+    x: cv.width*(.14+.72*rng()), y: cv.height*(.16+.34*rng()), t0: k*380,
+    parts: Array.from({length:46}, ()=>{
+      const a = rng()*6.28, v = 1.6 + rng()*4.2;
+      return {vx: Math.cos(a)*v, vy: Math.sin(a)*v, c: cols[Math.floor(rng()*cols.length)]}; }) }));
+  const start = performance.now();
+  (function frame(t){
+    const el = t - start;
+    for(const b of bursts){
+      const bt = el - b.t0; if(bt < 0 || bt > 1500) continue;
+      for(const p of b.parts){
+        ctx.globalAlpha = Math.max(0, 1 - bt/1500); ctx.fillStyle = p.c;
+        ctx.beginPath();
+        ctx.arc(b.x + p.vx*bt/16, b.y + p.vy*bt/16 + bt*bt/9000, 3, 0, 7); ctx.fill();
+      }
+    }
+    if(el < 4200) requestAnimationFrame(frame);
+  })(start);
+}
+
 /* ---------- staged states for screenshots (?shot=…) ---------- */
 function stage(shot){
   if(shot === 'battle' || shot === 'win') mode = 'boss';
@@ -1283,12 +1564,13 @@ function stage(shot){
     const owl = byName('Eclipse Owl');
     S.foe.board = [serpent, witch, owl];
     const spellByName = n => makeSpell(SPELLS.find(p=>p[0]===n));
-    S.me.hand = [byName('Dawn Dragon'), spellByName('Ember Nova'), spellByName('Frost Bind'),
-                 byName('Phoenix Herald'), spellByName('Radiant Mend')];
+    S.relics = ['might','flare','energy'];
+    S.me.hand = [byName('Solar Tiger'), spellByName('Meteor Fall'), spellByName('Frost Bind'),
+                 byName('Celestial Kirin'), spellByName('Lantern Aegis')];
     S.foe.hand = [byName('Cinder Imp'), byName('Pond Sprite'), byName('Forge Golem'), byName('Venom Bloom')];
     S.me.deck = S.me.deck.slice(0,8); S.foe.deck = S.foe.deck.slice(0,10);
     if(shot === 'battle'){ S.enraged = true; $('foeavatar').classList.add('enraged'); }
-    log('✦ EMBER RESONANCE! Comet Knight lunges — the enraged Boss Keeper reels!');
+    log('✦ EMBER RESONANCE! Relics blazing, Comet Knight lunges — the enraged Boss Keeper reels!');
     render();
     if(shot === 'battle'){
       const el = cardEl(knight.id);
@@ -1309,7 +1591,7 @@ function stage(shot){
 $('myavatar').innerHTML = spiritSVG('lantern','ember');
 $('foeavatar').innerHTML = spiritSVG('owl','star');
 $('heroart').innerHTML = spiritSVG('dragon','star');
-$('fan').innerHTML = ['Phoenix Herald','Storm Leviathan','Elder Treant','Dawn Dragon']
+$('fan').innerHTML = ['Solar Tiger','Phoenix Herald','Celestial Kirin','Dawn Dragon']
   .map(n=>cardHTML(makeCard(POOL.find(p=>p[0]===n)),'')).join('');
 document.querySelectorAll('.diffbtn').forEach(btn=>{
   btn.addEventListener('click', ()=>{
@@ -1329,13 +1611,80 @@ document.querySelectorAll('.modebtn').forEach(btn=>{
       b.classList.toggle('sel', b === btn);
       b.setAttribute('aria-pressed', String(b === btn));
     });
-    if(mode === 'boss') sfx.boss(); else tone(660,.15,'triangle');
+    if(mode === 'boss') sfx.boss(); else if(mode === 'campaign') sfx.reso(); else tone(660,.15,'triangle');
     reset(); render();
   });
 });
+/* ---------- campaign map & relic draft ---------- */
+function campaignUnlocked(){
+  try{ return Math.min(4, parseInt(localStorage.getItem('lanternCampaign') || '0', 10) || 0); }
+  catch(e){ return 0; }
+}
+function renderMap(){
+  const unlocked = campaignUnlocked();
+  const pts = STAGES.map(st=>`${st.x*9.4},${st.y*3.3}`).join(' ');
+  $('mapwrap').innerHTML =
+    `<svg viewBox="0 0 940 330" preserveAspectRatio="none" aria-hidden="true">
+       <polyline points="${pts}" fill="none" stroke="#ffd98a" stroke-width="5" stroke-dasharray="14 12" opacity=".85"/>
+     </svg>` +
+    STAGES.map((st,i)=>`<button class="mapnode${i>unlocked?' locked':''}${i<unlocked?' cleared':''}"
+        style="left:${st.x}%;top:${st.y}%" data-stage="${i}" ${i>unlocked?'disabled':''}
+        aria-label="Stage ${i+1}: ${st.name}, health ${st.life}. ${st.ruleText}${i>unlocked?' Locked.':''}">
+        <span class="stageno">${i<unlocked?'✓':i>unlocked?'🔒':i+1}</span>
+        <div class="face">${st.art==='boss' ? bossSVG() : spiritSVG(st.art, st.elem)}</div>
+        <b>${st.name}</b><small>♥${st.life} · ${st.ruleText}</small></button>`).join('');
+  $('campaignnote').textContent = unlocked >= 4
+    ? 'The whole Lantern Road is open. Face the final Keeper whenever you dare.'
+    : `Clear stage ${unlocked+1} to unlock the next keeper. Progress saves on this device.`;
+  document.querySelectorAll('.mapnode').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      campaignStage = parseInt(btn.dataset.stage, 10);
+      $('campaign').classList.add('hidden');
+      sfx.boss(); openDraft();
+    });
+  });
+}
+let draftPicks = [];
+function openDraft(){
+  draftPicks = [];
+  $('title').classList.add('hidden');
+  $('endscreen').classList.add('hidden');
+  $('draft').classList.remove('hidden');
+  renderDraft();
+}
+function renderDraft(){
+  $('draftsub').textContent = `DRAFT ${draftPicks.length+1} OF 3 — ${mode==='campaign' ? 'STAGE '+(campaignStage+1)+': '+curStage().name.toUpperCase() : mode==='boss' ? 'FACE THE BOSS' : 'QUICK DUEL'}`;
+  $('draftpicked').textContent = draftPicks.length
+    ? 'Chosen: ' + draftPicks.map(id=>{ const r=RELICS.find(x=>x.id===id); return `${r.icon} ${r.name}`; }).join(' · ')
+    : 'Pick one relic. You will draft three in total.';
+  const pool = shuffle(RELICS.filter(r=>!draftPicks.includes(r.id)).slice()).slice(0,3);
+  $('draftrow').innerHTML = pool.map(r=>
+    `<button class="reliccard" data-relic="${r.id}" aria-label="Choose relic ${r.name}: ${r.text}">
+       <div class="ricon">${r.icon}</div><b>${r.name}</b><p>${r.text}</p>
+       <span class="rpick">✦ PICK ✦</span></button>`).join('');
+  document.querySelectorAll('.reliccard').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      draftPicks.push(btn.dataset.relic); sfx.reso();
+      if(draftPicks.length < 3){ renderDraft(); return; }
+      S.relics = draftPicks.slice();
+      $('draft').classList.add('hidden');
+      reset(); render();
+      showBanner(mode==='campaign' ? `🗺 STAGE ${campaignStage+1}` : isBoss() ? '👑 FACE THE BOSS' : '🏮 YOUR TURN', isBoss());
+    });
+  });
+  const first = document.querySelector('.reliccard'); if(first) first.focus();
+}
+$('campaignclose').addEventListener('click', ()=>{
+  $('campaign').classList.add('hidden'); $('title').classList.remove('hidden');
+});
+$('campaign').addEventListener('click', e=>{
+  if(e.target === $('campaign')){ $('campaign').classList.add('hidden'); $('title').classList.remove('hidden'); }
+});
 $('startbtn').addEventListener('click', ()=>{
-  $('title').classList.add('hidden'); sfx.play();
-  showBanner(mode === 'boss' ? '👑 FACE THE BOSS' : '🏮 YOUR TURN', mode === 'boss');
+  sfx.play();
+  if(mode === 'campaign'){ $('title').classList.add('hidden'); renderMap();
+    $('campaign').classList.remove('hidden'); }
+  else openDraft();
 });
 /* card codex: every spirit and spell, built from the same data as the decks */
 $('codexgrid').innerHTML =
@@ -1347,10 +1696,12 @@ $('codexbtn').addEventListener('click', openCodex);
 $('codexbtn2').addEventListener('click', openCodex);
 $('codexclose').addEventListener('click', closeCodex);
 $('codex').addEventListener('click', e=>{ if(e.target === $('codex')) closeCodex(); });
-showStats();
+showStats(); renderAchs();
 $('helpbtn').addEventListener('click', ()=>$('title').classList.remove('hidden'));
 $('againbtn').addEventListener('click', ()=>{
-  $('endscreen').classList.add('hidden'); $('confetti').style.display = 'none'; reset(); render();
+  $('endscreen').classList.add('hidden'); $('confetti').style.display = 'none';
+  if(mode === 'campaign'){ renderMap(); $('campaign').classList.remove('hidden'); }
+  else openDraft();
 });
 $('restartbtn').addEventListener('click', ()=>{
   $('endscreen').classList.add('hidden'); $('title').classList.add('hidden');
@@ -1363,6 +1714,24 @@ $('soundbtn').addEventListener('click', ()=>{
   $('soundbtn').textContent = muted ? '🔇 Muted' : '🔊 Sound';
   $('soundbtn').setAttribute('aria-pressed', String(muted));
 });
+/* generative ambient music: slow pentatonic plucks over a warm pad, off by default */
+let musicOn = false, musicTimer = null, musicStep = 0;
+function musicNote(){
+  if(!musicOn) return;
+  const scale = [261.6, 293.7, 329.6, 392, 440, 523.3, 587.3, 659.3];
+  const seq = [0,2,4,3,5,4,2,1,0,4,5,7,5,4,2,3];
+  tone(scale[seq[musicStep % seq.length]], 1.6, 'sine', .045);
+  if(musicStep % 8 === 0) tone(130.8, 3.4, 'triangle', .035);
+  if(musicStep % 8 === 4) tone(196, 3.4, 'triangle', .03);
+  musicStep++;
+}
+$('musicbtn').addEventListener('click', ()=>{
+  musicOn = !musicOn;
+  $('musicbtn').textContent = musicOn ? '♪ Music On' : '♪ Music';
+  $('musicbtn').setAttribute('aria-pressed', String(musicOn));
+  if(musicOn){ musicNote(); musicTimer = setInterval(musicNote, 620); }
+  else if(musicTimer){ clearInterval(musicTimer); musicTimer = null; }
+});
 document.addEventListener('keydown', e=>{
   const k = e.key.toLowerCase();
   if(k >= '1' && k <= '7') selectCard(+k - 1);
@@ -1373,12 +1742,16 @@ document.addEventListener('keydown', e=>{
   else if(k === 'f') useFlare();
   else if(k === 'enter' || k === ' '){ e.preventDefault();
     if(!$('codex').classList.contains('hidden')) closeCodex();
-    else if(!$('title').classList.contains('hidden')) $('title').classList.add('hidden'); else endTurn(); }
+    else if(!$('title').classList.contains('hidden')) $('startbtn').click();
+    else if(!$('campaign').classList.contains('hidden') || !$('draft').classList.contains('hidden')) return;
+    else endTurn(); }
   else if(k === 'r') $('restartbtn').click();
   else if(k === 'h') $('title').classList.toggle('hidden');
   else if(k === 'm') $('soundbtn').click();
   else if(k === 'escape'){
     if(!$('codex').classList.contains('hidden')) closeCodex();
+    else if(!$('campaign').classList.contains('hidden')){
+      $('campaign').classList.add('hidden'); $('title').classList.remove('hidden'); }
     else { S.selected = -1; render(); }
   }
 });
